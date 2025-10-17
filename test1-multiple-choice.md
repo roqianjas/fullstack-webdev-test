@@ -10,372 +10,146 @@
 ---
 
 ## Question 1 (HTML & CSS)
-What is the correct way to create a responsive grid layout using CSS Grid that displays 3 columns on desktop, 2 on tablet, and 1 on mobile?
+What is the main difference between CSS Grid and CSS Flexbox?
 
-A) ```css
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-}
-@media (max-width: 768px) {
-  .grid { grid-template-columns: repeat(2, 1fr); }
-}
-@media (max-width: 480px) {
-  .grid { grid-template-columns: 1fr; }
-}
-```
+A) Grid is one-dimensional while Flexbox is two-dimensional
+B) Flexbox is one-dimensional while Grid is two-dimensional
+C) Grid only works with block elements while Flexbox works with inline elements
+D) There is no significant difference between them
 
-B) ```css
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-}
-```
-
-C) ```css
-.grid {
-  display: flex;
-  flex-wrap: wrap;
-}
-.grid-item {
-  flex: 1 1 calc(33.333% - 20px);
-}
-```
-
-D) ```css
-.grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  grid-auto-rows: auto;
-}
-```
-
-**Answer: A**
-**Explanation:** Option A correctly uses CSS Grid with media queries to explicitly control the number of columns at different breakpoints.
+**Answer: B**
+**Explanation:** Flexbox is designed for one-dimensional layouts (either row or column), while CSS Grid is designed for two-dimensional layouts (both rows and columns simultaneously).
 
 ---
 
 ## Question 2 (HTML & CSS)
-Which HTML structure follows semantic HTML5 best practices for a blog article?
+What is the primary purpose of semantic HTML elements?
 
-A) ```html
-<div class="article">
-  <div class="header">
-    <h1>Article Title</h1>
-    <div class="meta">Published on Jan 1, 2024</div>
-  </div>
-  <div class="content">Article content...</div>
-</div>
-```
-
-B) ```html
-<article>
-  <header>
-    <h1>Article Title</h1>
-    <time datetime="2024-01-01">Published on Jan 1, 2024</time>
-  </header>
-  <section>Article content...</section>
-</article>
-```
-
-C) ```html
-<section>
-  <h1>Article Title</h1>
-  <p class="date">Published on Jan 1, 2024</p>
-  <div>Article content...</div>
-</section>
-```
-
-D) ```html
-<main>
-  <h1>Article Title</h1>
-  <span>Published on Jan 1, 2024</span>
-  <p>Article content...</p>
-</main>
-```
+A) To make websites load faster
+B) To provide meaningful structure and improve accessibility for screen readers and search engines
+C) To reduce the amount of CSS needed
+D) To make HTML code shorter
 
 **Answer: B**
-**Explanation:** Option B uses proper semantic HTML5 elements: `<article>` for the content, `<header>` for the article header, and `<time>` with datetime attribute for proper date markup.
+**Explanation:** Semantic HTML elements like `<article>`, `<header>`, `<nav>` provide meaning to the content structure, which helps screen readers, search engines, and other tools understand the content better.
 
 ---
 
 ## Question 3 (JavaScript)
-What will be the output of the following code?
+What is the main difference between `Promise.all()` and `Promise.allSettled()`?
 
-```javascript
-const promise1 = Promise.resolve(1);
-const promise2 = Promise.reject(2);
-const promise3 = Promise.resolve(3);
-
-Promise.allSettled([promise1, promise2, promise3])
-  .then(results => {
-    console.log(results.length);
-    console.log(results[1].status);
-  });
-```
-
-A) ```
-2
-fulfilled
-```
-
-B) ```
-3
-rejected
-```
-
-C) ```
-1
-rejected
-```
-
-D) Error is thrown
+A) Promise.all() waits for all promises while Promise.allSettled() waits for the first one
+B) Promise.all() fails fast if any promise rejects, while Promise.allSettled() waits for all promises regardless of their outcome
+C) Promise.allSettled() is faster than Promise.all()
+D) There is no difference between them
 
 **Answer: B**
-**Explanation:** `Promise.allSettled()` waits for all promises to settle and returns an array with results for all promises. It returns 3 results, and the second promise (index 1) has status "rejected".
+**Explanation:** `Promise.all()` rejects immediately when any input promise rejects, while `Promise.allSettled()` waits for all promises to settle (either fulfill or reject) and returns the results of all of them.
 
 ---
 
 ## Question 4 (JavaScript)
-Which of the following correctly demonstrates proper use of async/await with error handling?
+What is the purpose of the `async/await` syntax in JavaScript?
 
-A) ```javascript
-async function fetchData() {
-  const response = await fetch('/api/data');
-  const data = await response.json();
-  return data;
-}
-```
-
-B) ```javascript
-async function fetchData() {
-  try {
-    const response = await fetch('/api/data');
-    if (!response.ok) throw new Error('Network error');
-    const data = await response.json();
-    return data;
-  } catch (error) {
-    console.error('Error:', error);
-    throw error;
-  }
-}
-```
-
-C) ```javascript
-function fetchData() {
-  return fetch('/api/data')
-    .then(response => response.json())
-    .catch(error => console.log(error));
-}
-```
-
-D) ```javascript
-async function fetchData() {
-  const response = fetch('/api/data');
-  return response.json();
-}
-```
+A) To make JavaScript code run faster
+B) To handle asynchronous operations in a more synchronous-looking way
+C) To create multiple threads in JavaScript
+D) To prevent memory leaks
 
 **Answer: B**
-**Explanation:** Option B correctly uses try-catch for error handling, checks response status, and properly awaits both the fetch and json parsing operations.
+**Explanation:** `async/await` provides a cleaner syntax for handling asynchronous operations, making asynchronous code look and behave more like synchronous code, which improves readability and error handling.
 
 ---
 
 ## Question 5 (PHP & Laravel)
-In Laravel, what is the correct way to create a middleware that checks if the user has a specific permission?
+What is the primary purpose of middleware in Laravel?
 
-A) ```php
-class CheckPermission {
-    public function handle($request, Closure $next, $permission) {
-        if (auth()->user()->hasPermission($permission)) {
-            return $next($request);
-        }
-        abort(403);
-    }
-}
-```
+A) To store data in the database
+B) To filter HTTP requests entering your application
+C) To generate HTML views
+D) To handle file uploads
 
-B) ```php
-class CheckPermission {
-    public function handle($request, Closure $next, $permission) {
-        if (!auth()->check() || !auth()->user()->can($permission)) {
-            return redirect()->route('login');
-        }
-        return $next($request);
-    }
-}
-```
-
-C) ```php
-class CheckPermission {
-    public function handle($request, Closure $next, $permission) {
-        if (!auth()->check() || !auth()->user()->can($permission)) {
-            abort(403, 'Unauthorized');
-        }
-        return $next($request);
-    }
-}
-```
-
-D) ```php
-class CheckPermission extends Middleware {
-    public function handle($request, Closure $next, $permission) {
-        auth()->user()->hasPermission($permission) ? $next($request) : abort(403);
-    }
-}
-```
-
-**Answer: C**
-**Explanation:** Option C correctly checks authentication first, then authorization using Laravel's built-in `can()` method, and returns appropriate HTTP 403 status for unauthorized access.
+**Answer: B**
+**Explanation:** Middleware provides a convenient mechanism for filtering HTTP requests entering your application. Common uses include authentication, CORS, logging, and request modification.
 
 ---
 
 ## Question 6 (PHP & Laravel)
-What is the correct way to define a one-to-many relationship in Laravel Eloquent where one Category has many Products?
+What is the difference between `hasMany` and `belongsToMany` relationships in Laravel Eloquent?
 
-A) ```php
-// Category Model
-public function products() {
-    return $this->hasMany(Product::class);
-}
-
-// Product Model  
-public function category() {
-    return $this->belongsTo(Category::class);
-}
-```
-
-B) ```php
-// Category Model
-public function products() {
-    return $this->belongsToMany(Product::class);
-}
-
-// Product Model
-public function categories() {
-    return $this->belongsToMany(Category::class);
-}
-```
-
-C) ```php
-// Category Model
-public function product() {
-    return $this->hasOne(Product::class);
-}
-
-// Product Model
-public function category() {
-    return $this->belongsTo(Category::class);
-}
-```
-
-D) ```php
-// Category Model
-public function products() {
-    return $this->hasMany('App\Product', 'category_id', 'id');
-}
-
-// Product Model
-public function category() {
-    return $this->hasOne(Category::class);
-}
-```
+A) hasMany is for one-to-many relationships, belongsToMany is for many-to-many relationships
+B) hasMany is for many-to-many relationships, belongsToMany is for one-to-many relationships
+C) They are the same, just different names
+D) hasMany is faster than belongsToMany
 
 **Answer: A**
-**Explanation:** Option A correctly defines a one-to-many relationship using `hasMany()` on the parent model (Category) and `belongsTo()` on the child model (Product).
+**Explanation:** `hasMany` defines a one-to-many relationship (one parent can have many children), while `belongsToMany` defines a many-to-many relationship (requires a pivot table to connect the two models).
 
 ---
 
 ## Question 7 (PHP & Laravel)
-Which Laravel feature should be used to automatically validate incoming requests before they reach the controller?
+What is the main advantage of using Laravel's Form Request validation over controller validation?
 
-A) Middleware validation
-B) Model validation
-C) Form Request validation
-D) Route validation
+A) Form Request validation is faster
+B) It separates validation logic from controllers and provides automatic error handling
+C) Form Request validation uses less memory
+D) It can only be used with AJAX requests
 
-**Answer: C**
-**Explanation:** Form Request validation is Laravel's preferred method for handling validation logic, keeping it separate from controllers and providing automatic redirect on validation failure.
+**Answer: B**
+**Explanation:** Form Request validation keeps validation logic separate from controllers, making code cleaner and more maintainable. It also provides automatic redirect with errors if validation fails.
 
 ---
 
 ## Question 8 (Database)
-Given the following tables, what SQL query will return all customers with their total order amounts, including customers who have never placed an order?
+What is the main difference between INNER JOIN and LEFT JOIN in SQL?
 
-Tables:
-- customers (id, name, email)
-- orders (id, customer_id, total_amount, created_at)
-
-A) ```sql
-SELECT c.name, SUM(o.total_amount) as total_orders
-FROM customers c
-JOIN orders o ON c.id = o.customer_id
-GROUP BY c.id, c.name;
-```
-
-B) ```sql
-SELECT c.name, COALESCE(SUM(o.total_amount), 0) as total_orders
-FROM customers c
-LEFT JOIN orders o ON c.id = o.customer_id
-GROUP BY c.id, c.name;
-```
-
-C) ```sql
-SELECT c.name, SUM(o.total_amount) as total_orders
-FROM customers c
-RIGHT JOIN orders o ON c.id = o.customer_id
-GROUP BY c.name;
-```
-
-D) ```sql
-SELECT c.name, o.total_amount
-FROM customers c
-INNER JOIN orders o ON c.id = o.customer_id
-ORDER BY c.name;
-```
+A) INNER JOIN is faster than LEFT JOIN
+B) LEFT JOIN returns all records from the left table even if there's no match in the right table, while INNER JOIN only returns matching records
+C) INNER JOIN can join more than two tables while LEFT JOIN cannot
+D) There is no difference between them
 
 **Answer: B**
-**Explanation:** LEFT JOIN ensures all customers are included, and COALESCE handles NULL values for customers with no orders, setting their total to 0.
+**Explanation:** LEFT JOIN returns all records from the left table and matching records from the right table (NULL if no match), while INNER JOIN only returns records that have matching values in both tables.
 
 ---
 
 ## Question 9 (Database)
-Which statement about database indexing is correct?
+What is database normalization and why is it important?
 
-A) Indexes always improve query performance and should be added to every column
-B) Indexes improve SELECT performance but can slow down INSERT, UPDATE, and DELETE operations
-C) Indexes only work with PRIMARY KEY columns
-D) Indexes consume no additional storage space
+A) A process to make databases faster by removing all relationships
+B) A process to organize data to reduce redundancy and improve data integrity
+C) A method to encrypt database data
+D) A way to backup database data
 
 **Answer: B**
-**Explanation:** Indexes speed up read operations but require maintenance during write operations, creating a trade-off between read and write performance.
+**Explanation:** Database normalization is the process of organizing data in a database to reduce redundancy and dependency, which improves data integrity and reduces storage space while eliminating data anomalies.
 
 ---
 
 ## Question 10 (Web Security)
-Which of the following best describes protection against CSRF attacks in a web application?
+What is the main difference between authentication and authorization in web applications?
 
-A) Validating user input to prevent SQL injection
-B) Using HTTPS for all communications
-C) Implementing CAPTCHA on all forms
-D) Using CSRF tokens that are validated on form submission
+A) Authentication verifies who the user is, while authorization determines what the user can do
+B) Authorization verifies who the user is, while authentication determines what the user can do
+C) They are the same thing
+D) Authentication is for frontend, authorization is for backend
 
-**Answer: D**
-**Explanation:** CSRF tokens are the primary defense against Cross-Site Request Forgery attacks, ensuring that form submissions come from the legitimate user session.
+**Answer: A**
+**Explanation:** Authentication is the process of verifying the identity of a user (who they are), while authorization is the process of determining what actions or resources the authenticated user has permission to access (what they can do).
 
 ---
 
 ## Answer Key
-1. A - CSS Grid with media queries
-2. B - Semantic HTML5 structure
-3. B - Promise.allSettled behavior
-4. B - Proper async/await with error handling
-5. C - Laravel middleware with authentication check
-6. A - One-to-many relationship definition
-7. C - Form Request validation
-8. B - LEFT JOIN with COALESCE
-9. B - Index performance trade-offs
-10. D - CSRF token protection
+1. B - CSS Grid vs Flexbox concepts
+2. B - Purpose of semantic HTML
+3. B - Promise.all() vs Promise.allSettled() differences
+4. B - Purpose of async/await syntax
+5. B - Laravel middleware purpose
+6. A - Eloquent relationship types
+7. B - Form Request validation advantages
+8. B - SQL JOIN differences
+9. B - Database normalization concepts
+10. A - Authentication vs Authorization differences
 
 ## Scoring
 - 8-10 correct: Excellent
